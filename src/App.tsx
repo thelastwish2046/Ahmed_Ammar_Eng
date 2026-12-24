@@ -37,10 +37,6 @@ export default function App() {
     setLang(nextLang);
   }, []);
 
-  const handleDownloadCv = useCallback(() => {
-    window.print();
-  }, []);
-
   return (
     <div className="min-h-screen bg-pro-texture text-[#1E1C18] flex flex-col">
       <main className="flex-1">
@@ -48,7 +44,6 @@ export default function App() {
           content={content}
           lang={lang}
           onSelectLanguage={handleSelectLanguage}
-          onDownloadCv={handleDownloadCv}
         />
 
         <ExperienceSection content={content} lang={lang} />

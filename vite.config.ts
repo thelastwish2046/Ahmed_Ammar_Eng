@@ -60,6 +60,23 @@ export default defineConfig(() => {
           );
           fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
 
+          // Copy root public assets (favicons, OG preview image, CV PDFs)
+          for (const rootAsset of [
+            'favicon.svg',
+            'favicon-32x32.png',
+            'apple-touch-icon.png',
+            'og-preview.jpg',
+          ]) {
+            const srcRootAsset = path.join(distDir, rootAsset);
+            if (fs.existsSync(srcRootAsset)) {
+              fs.copyFileSync(srcRootAsset, path.join(docsDir, rootAsset));
+            }
+          }
+          const distCvDir = path.join(distDir, 'cv');
+          if (fs.existsSync(distCvDir)) {
+            fs.cpSync(distCvDir, path.join(docsDir, 'cv'), {recursive: true, force: true});
+          }
+
           // Copy compiled Vite JS/CSS bundles
           for (const entry of fs.readdirSync(distAssetsDir, {withFileTypes: true})) {
             if (entry.isFile()) {

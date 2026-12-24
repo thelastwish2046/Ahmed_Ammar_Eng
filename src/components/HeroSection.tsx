@@ -1,19 +1,19 @@
 import { ArrowDownToLine } from 'lucide-react';
-import type { CvContent, Language } from '../data/cvData';
+import { CV_PDF_PATHS, type CvContent, type Language } from '../data/cvData';
 
 interface HeroSectionProps {
   content: CvContent;
   lang: Language;
   onSelectLanguage: (lang: Language) => void;
-  onDownloadCv: () => void;
 }
 
 export function HeroSection({
   content,
   lang,
   onSelectLanguage,
-  onDownloadCv,
 }: HeroSectionProps) {
+  const cvPdf = CV_PDF_PATHS[lang];
+
   return (
     <section id="about" className="relative hero-cream-bg border-b border-[#E7DCD3]">
       {/* Print-Only Compact Executive CV Header with Portrait */}
@@ -51,14 +51,14 @@ export function HeroSection({
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-6 pb-9 sm:pt-8 sm:pb-11">
           {/* Top-End Action Row: Solid Bronze Download CV + Bronze-Outlined EN/AR Toggle */}
           <div className="flex items-center justify-end gap-2.5 mb-6 sm:mb-7">
-            <button
-              type="button"
-              onClick={onDownloadCv}
+            <a
+              href={cvPdf.href}
+              download={cvPdf.filename}
               className="inline-flex items-center justify-center gap-1.5 rounded-[7px] bg-[#7A5C3A] hover:bg-[#654B2E] text-[#FDFCF9] px-3.5 py-1.5 sm:px-4 sm:py-1.5 text-[13px] font-medium transition-colors shadow-[0_4px_16px_rgba(60,45,30,0.08)] cursor-pointer"
             >
               <span>{content.hero.downloadCvCta}</span>
               <ArrowDownToLine className="w-3.5 h-3.5 stroke-[1.9]" />
-            </button>
+            </a>
 
             <div
               role="group"

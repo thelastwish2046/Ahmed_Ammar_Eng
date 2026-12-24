@@ -110,27 +110,38 @@ export interface CvContent {
   };
 }
 
-export const PORTRAIT_IMAGE_PATH = './assets/aistudio/Professional_LinkedIn_Portrait_6eeb8b54.png';
+export const PORTRAIT_IMAGE_PATH = './assets/aistudio/Professional_LinkedIn_Portrait_6eeb8b54.webp';
+
+export const CV_PDF_PATHS: Record<Language, { href: string; filename: string }> = {
+  en: {
+    href: './cv/Ahmed_Ammar_CV_EN.pdf',
+    filename: 'Ahmed_Ammar_CV_EN.pdf',
+  },
+  ar: {
+    href: './cv/Ahmed_Ammar_CV_AR.pdf',
+    filename: 'Ahmed_Ammar_CV_AR.pdf',
+  },
+};
 
 const AL_HANEEM_PHOTOS = {
-  outdoorPool: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.00_PM_4e3db5b3.jpeg',
-  poolRebarMep: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.00_PM__2__e527dd25.jpeg',
-  indoorPool: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.02_PM_be3df961.jpeg',
-  dualPoolDeck: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.02_PM__1__6fd0519f.jpeg',
-  buildingMasonry: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.00_PM__1__b59eb64c.jpeg',
+  outdoorPool: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.00_PM_4e3db5b3.webp',
+  poolRebarMep: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.00_PM__2__e527dd25.webp',
+  indoorPool: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.02_PM_be3df961.webp',
+  dualPoolDeck: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.02_PM__1__6fd0519f.webp',
+  buildingMasonry: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.52.00_PM__1__b59eb64c.webp',
 } as const;
 
 const BASRA_PHOTOS = {
-  aerialExcavation: './assets/aistudio/basra_aerial_excavation.jpg',
+  aerialExcavation: './assets/aistudio/basra_aerial_excavation.webp',
 } as const;
 
 const MUHAJ_PHOTOS = {
-  frontElevation: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.46_PM_27fbfb44.jpeg',
-  adminWoodFacade: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.50_PM__1__2d68c3f4.jpeg',
-  residentialBlock: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.49_PM__2__896ce1d2.jpeg',
-  serviceSlateFacade: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.48_PM__1__606d7c10.jpeg',
-  spiralStairRear: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.50_PM__2__b3d63a97.jpeg',
-  claddingExecution: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.51_PM__4__70bdc36a.jpeg',
+  frontElevation: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.46_PM_27fbfb44.webp',
+  adminWoodFacade: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.50_PM__1__2d68c3f4.webp',
+  residentialBlock: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.49_PM__2__896ce1d2.webp',
+  serviceSlateFacade: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.48_PM__1__606d7c10.webp',
+  spiralStairRear: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.50_PM__2__b3d63a97.webp',
+  claddingExecution: './assets/aistudio/WhatsApp_Image_2026-12-24_at_5.31.51_PM__4__70bdc36a.webp',
 } as const;
 
 export const CV_DATA: Record<Language, CvContent> = {

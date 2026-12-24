@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CV_DATA, PORTRAIT_IMAGE_PATH } from '../data/cvData';
+import { CV_DATA, CV_PDF_PATHS, PORTRAIT_IMAGE_PATH } from '../data/cvData';
 import {
   clampRoleIndex,
   formatMetricValue,
@@ -74,14 +74,22 @@ test('EN and AR CV datasets maintain strict structural parity across all 5 exper
   assert.equal(CV_DATA.en.metrics.find((m) => m.id === 'cities')?.numericValue, 4);
   assert.equal(CV_DATA.ar.metrics.find((m) => m.id === 'cities')?.numericValue, 4);
 
-  // GitHub Pages subpath compatibility: all bundled public assets must use relative paths
-  assert.ok(PORTRAIT_IMAGE_PATH.startsWith('./assets/'));
+  // GitHub Pages subpath compatibility: all bundled public assets must use relative WebP/PDF paths
+  assert.ok(PORTRAIT_IMAGE_PATH.startsWith('./assets/') && PORTRAIT_IMAGE_PATH.endsWith('.webp'));
+  assert.equal(CV_PDF_PATHS.en.href, './cv/Ahmed_Ammar_CV_EN.pdf');
+  assert.equal(CV_PDF_PATHS.ar.href, './cv/Ahmed_Ammar_CV_AR.pdf');
   for (const role of CV_DATA.en.experience.roles) {
     if (role.coverImage) {
-      assert.ok(role.coverImage.startsWith('./assets/'), `Expected relative path on ${role.id} coverImage`);
+      assert.ok(
+        role.coverImage.startsWith('./assets/') && role.coverImage.endsWith('.webp'),
+        `Expected relative .webp path on ${role.id} coverImage`
+      );
     }
     for (const photo of role.gallery ?? []) {
-      assert.ok(photo.src.startsWith('./assets/'), `Expected relative path on ${role.id} gallery photo`);
+      assert.ok(
+        photo.src.startsWith('./assets/') && photo.src.endsWith('.webp'),
+        `Expected relative .webp path on ${role.id} gallery photo`
+      );
     }
   }
 });
