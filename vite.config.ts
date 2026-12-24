@@ -54,6 +54,10 @@ export default defineConfig(() => {
             path.join(distDir, 'index.html'),
             path.join(docsDir, 'index.html'),
           );
+          fs.copyFileSync(
+            path.join(distDir, 'index.html'),
+            path.join(docsDir, '404.html'),
+          );
           fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
 
           // Copy compiled Vite JS/CSS bundles
