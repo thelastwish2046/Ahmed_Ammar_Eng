@@ -92,6 +92,24 @@ test('EN and AR CV datasets maintain strict structural parity across all 5 exper
   assert.equal(CV_DATA.en.metrics.find((m) => m.id === 'cities')?.numericValue, 4);
   assert.equal(CV_DATA.ar.metrics.find((m) => m.id === 'cities')?.numericValue, 4);
 
+  // All 5 work cards have 3 crisp facts; Age/birth date removed; Location shows Baghdad only
+  for (const role of CV_DATA.en.experience.roles) {
+    assert.equal(role.scopeHighlights.length, 3, `Expected 3 facts on EN ${role.id}`);
+  }
+  for (const role of CV_DATA.ar.experience.roles) {
+    assert.equal(role.scopeHighlights.length, 3, `Expected 3 facts on AR ${role.id}`);
+  }
+  assert.equal(CV_DATA.en.sidebar.personalDetails.length, 3);
+  assert.equal(CV_DATA.ar.sidebar.personalDetails.length, 3);
+  assert.equal(CV_DATA.en.hero.locationBrief, 'Baghdad');
+  assert.equal(CV_DATA.ar.hero.locationBrief, 'بغداد');
+  assert.ok(
+    CV_DATA.en.sidebar.personalDetails.every((d) => !/age|born|adhamiya/i.test(`${d.label} ${d.value}`))
+  );
+  assert.ok(
+    CV_DATA.ar.sidebar.personalDetails.every((d) => !/العمر|مواليد|الأعظمية/.test(`${d.label} ${d.value}`))
+  );
+
   // GitHub Pages subpath compatibility: all bundled public assets must use relative WebP/PDF paths
   assert.ok(PORTRAIT_IMAGE_PATH.startsWith('./assets/') && PORTRAIT_IMAGE_PATH.endsWith('.webp'));
   assert.equal(CV_PDF_PATHS.en.href, './cv/Ahmed_Ammar_CV_EN.pdf');

@@ -175,7 +175,7 @@ export const CV_DATA: Record<Language, CvContent> = {
       linkedinUrl: 'https://www.linkedin.com/in/ahmed-ammar-000686388/',
       linkedinLabel: 'LinkedIn',
       email: '3hmed3mm3r2002@gmail.com',
-      locationBrief: 'Adhamiya, Baghdad, Iraq',
+      locationBrief: 'Baghdad',
       mobilityBrief: "Own Car & Valid Driver's License",
     },
     metrics: [
@@ -428,8 +428,7 @@ export const CV_DATA: Record<Language, CvContent> = {
       personalDetails: [
         { label: 'Availability', value: 'Immediate — Baghdad & Remote / Camp Sites', accent: true },
         { label: 'Site Mobility', value: "Own Car & Valid Driver's License", accent: true },
-        { label: 'Home Address', value: 'Adhamiya, Baghdad, Iraq' },
-        { label: 'Age', value: '24 (Born 4/1/2002)' },
+        { label: 'Location', value: 'Baghdad' },
       ],
       languagesTitle: 'Languages',
       languages: [
@@ -443,12 +442,12 @@ export const CV_DATA: Record<Language, CvContent> = {
         'Available immediately for Site Civil Engineer roles in Baghdad and across Iraq—including industrial, residential, commercial, and camp-based projects.',
       phoneLabel: 'Direct Phone',
       emailLabel: 'Email',
-      locationValue: 'Adhamiya, Baghdad, Iraq',
+      locationValue: 'Baghdad',
       downloadCvLabel: 'Download PDF CV',
     },
     footer: {
       copy: 'Ahmed Ammar — Civil Engineer',
-      location: 'Adhamiya, Baghdad, Iraq',
+      location: 'Baghdad',
     },
   },
   ar: {
@@ -473,7 +472,7 @@ export const CV_DATA: Record<Language, CvContent> = {
       linkedinUrl: 'https://www.linkedin.com/in/ahmed-ammar-000686388/',
       linkedinLabel: 'لينكدإن',
       email: '3hmed3mm3r2002@gmail.com',
-      locationBrief: 'الأعظمية، بغداد، العراق',
+      locationBrief: 'بغداد',
       mobilityBrief: 'سيارة خاصة ورخصة قيادة سارية',
     },
     metrics: [
@@ -726,8 +725,7 @@ export const CV_DATA: Record<Language, CvContent> = {
       personalDetails: [
         { label: 'الجاهزية للمباشرة', value: 'فورية — بغداد والمشاريع الخارجية والمعسكرات', accent: true },
         { label: 'التنقل الموقعي', value: 'سيارة خاصة ورخصة قيادة سارية', accent: true },
-        { label: 'السكن', value: 'الأعظمية، بغداد، العراق' },
-        { label: 'العمر', value: '24 سنة (مواليد 4/1/2002)' },
+        { label: 'الموقع', value: 'بغداد' },
       ],
       languagesTitle: 'اللغات',
       languages: [
@@ -741,12 +739,12 @@ export const CV_DATA: Record<Language, CvContent> = {
         'متاح فوراً لوظائف مهندس موقع مدني في بغداد وجميع محافظات العراق ضمن المشاريع الصناعية والسكنية والتجارية والمواقع الخارجية.',
       phoneLabel: 'الهاتف المباشر',
       emailLabel: 'البريد الإلكتروني',
-      locationValue: 'الأعظمية، بغداد، العراق',
+      locationValue: 'بغداد',
       downloadCvLabel: 'تحميل السيرة الذاتية PDF',
     },
     footer: {
       copy: 'أحمد عمار — مهندس مدني',
-      location: 'الأعظمية، بغداد، العراق',
+      location: 'بغداد',
     },
   },
 };

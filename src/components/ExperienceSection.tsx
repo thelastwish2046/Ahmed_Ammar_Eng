@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { CvContent, Language } from '../data/cvData';
 import { useReveal } from '../hooks/useReveal';
+import { ProjectEditorialArtwork } from './ProjectEditorialArtwork';
 
 interface ExperienceSectionProps {
   content: CvContent;
@@ -108,87 +109,80 @@ export function ExperienceSection({ content, lang }: ExperienceSectionProps) {
         </p>
       </div>
 
-      {/* All 5 Work Experience Roles (Light: Warm Linen #F4EFE8 | Dark: Obsidian #0B0A09) */}
+      {/* Compact Scannable Work Cards: Visual (Photo or Editorial Drawing), Title, City, Dates, 3 Facts */}
       <div className="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {content.experience.roles.map((role, index) => (
+        {content.experience.roles.map((role) => (
           <button
             key={role.id}
             type="button"
             onClick={() => openRole(role.id)}
             className="print-avoid-break group flex flex-col text-start bg-[#F4EFE8] dark:bg-[#0B0A09] border border-[#E2D5C7] dark:border-[#231F1B] rounded-[10px] overflow-hidden shadow-[0_4px_16px_rgba(60,45,30,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7A5C3A]/55 dark:hover:border-[#C9A574]/55 hover:shadow-[0_8px_24px_rgba(60,45,30,0.1)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.85)] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#7A5C3A] dark:focus-visible:ring-[#C9A574]"
           >
-            {/* Clean Top Meta Row */}
-            <div className="w-full px-5 pt-4 pb-3 border-b border-[#E2D5C7] dark:border-[#231F1B] flex items-center justify-between gap-2">
-              <span
-                className={`text-[10.5px] font-semibold text-[#7A5C3A] dark:text-[#C9A574] ${
-                  lang === 'en' ? 'uppercase tracking-[0.12em]' : 'tracking-normal'
-                }`}
-              >
-                {role.sector}
-              </span>
-              <span className="font-mono-tech ltr-isolate text-[11.5px] text-[#6B6256] dark:text-[#A89F91]">
-                0{index + 1}
-              </span>
+            {/* Top 16:9 Visual Frame: Site Photo or Minimalist Editorial Line Drawing */}
+            <div className="no-print relative w-full aspect-[16/9] overflow-hidden border-b border-[#E2D5C7] dark:border-[#231F1B] bg-[#EAE2D6] dark:bg-[#141210]">
+              {role.coverImage ? (
+                <>
+                  <img
+                    src={role.coverImage}
+                    alt={role.coverAlt ?? role.shortTitle}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  {role.gallery && role.gallery.length > 1 && (
+                    <span className="absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-[6px] bg-[#1E1C18]/75 dark:bg-black/80 backdrop-blur-[4px] border border-transparent dark:border-[#2A241E] px-2.5 py-1 text-[11px] font-medium text-[#FDFCF9]">
+                      <Images className="w-3 h-3 shrink-0" />
+                      <span className="font-mono-tech ltr-isolate">{role.gallery.length}</span>
+                      <span>{content.experience.photosLabel}</span>
+                    </span>
+                  )}
+                </>
+              ) : (
+                <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]">
+                  <ProjectEditorialArtwork roleId={role.id} />
+                </div>
+              )}
             </div>
 
-            {/* Optional Curated Site Photo Preview */}
-            {role.coverImage && (
-              <div className="no-print relative w-full aspect-[16/9] overflow-hidden border-b border-[#E2D5C7] dark:border-[#231F1B] bg-[#EAE2D6] dark:bg-[#141210]">
-                <img
-                  src={role.coverImage}
-                  alt={role.coverAlt ?? role.shortTitle}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-                {role.gallery && role.gallery.length > 1 && (
-                  <span className="absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 rounded-[6px] bg-[#1E1C18]/75 dark:bg-black/80 backdrop-blur-[4px] border border-transparent dark:border-[#2A241E] px-2.5 py-1 text-[11px] font-medium text-[#FDFCF9]">
-                    <Images className="w-3 h-3 shrink-0" />
-                    <span className="font-mono-tech ltr-isolate">{role.gallery.length}</span>
-                    <span>{content.experience.photosLabel}</span>
-                  </span>
-                )}
-              </div>
-            )}
-
-            {/* Card Body */}
+            {/* Compact Card Body: Title, City · Dates, 3 Scannable Facts */}
             <div className="p-5 flex-1 flex flex-col w-full">
+              <div className="flex items-center gap-2 text-[12px] text-[#6B6256] dark:text-[#A89F91]">
+                <span className="font-semibold text-[#7A5C3A] dark:text-[#C9A574]">
+                  {role.cityLabel}
+                </span>
+                <span aria-hidden="true" className="text-[#C8B9AA] dark:text-[#4D453B]">
+                  ·
+                </span>
+                <span className="font-mono-tech ltr-isolate text-[11.5px]">
+                  {role.period}
+                </span>
+              </div>
+
               <h3
-                className={`font-serif-display font-semibold text-[#1E1C18] dark:text-[#F5F1EA] group-hover:text-[#7A5C3A] dark:group-hover:text-[#C9A574] transition-colors ${
+                className={`mt-1.5 font-serif-display font-semibold text-[#1E1C18] dark:text-[#F5F1EA] group-hover:text-[#7A5C3A] dark:group-hover:text-[#C9A574] transition-colors ${
                   lang === 'en'
-                    ? 'text-[19px] sm:text-[20px] leading-[1.25]'
-                    : 'text-[18px] sm:text-[19px] leading-[1.35]'
+                    ? 'text-[18.5px] sm:text-[19.5px] leading-[1.25]'
+                    : 'text-[17.5px] sm:text-[18.5px] leading-[1.35]'
                 }`}
               >
                 {role.shortTitle}
               </h3>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-[#6B6256] dark:text-[#A89F91]">
-                <span className="font-medium text-[#1E1C18] dark:text-[#E5DDD2]">
-                  {role.role}
-                </span>
-                <span aria-hidden="true" className="text-[#C8B9AA] dark:text-[#4D453B]">
-                  ·
-                </span>
-                <span>{role.cityLabel}</span>
-                <span aria-hidden="true" className="text-[#C8B9AA] dark:text-[#4D453B]">
-                  ·
-                </span>
-                <span className="font-mono-tech ltr-isolate text-[12px] text-[#6B6256] dark:text-[#A89F91]">
-                  {role.period}
-                </span>
-              </div>
-
-              {/* Nested Spec Highlight */}
-              <div className="mt-4 rounded-[6px] bg-[#EAE2D6] dark:bg-[#141210] border-s-2 border-s-[#7A5C3A] dark:border-s-[#C9A574] px-3 py-2.5">
-                <p className="text-[12.5px] font-semibold text-[#1E1C18] dark:text-[#F5F1EA] leading-snug">
-                  {role.keySpec}
-                </p>
-              </div>
-
-              <p className="mt-3.5 text-[13.5px] leading-[1.6] text-[#6B6256] dark:text-[#A89F91] flex-1">
-                {role.summary}
-              </p>
+              {/* Three Concise Engineering Facts */}
+              <ul className="mt-3.5 space-y-1.5 flex-1">
+                {role.scopeHighlights.slice(0, 3).map((fact) => (
+                  <li
+                    key={fact}
+                    className="flex items-start gap-2 text-[13px] leading-snug text-[#4E473E] dark:text-[#C9C1B6]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#7A5C3A] dark:bg-[#C9A574] shrink-0"
+                    />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
 
               {/* Print-only full bullets */}
               <ul className="hidden print-only mt-2.5 space-y-1 text-[11px] leading-snug text-neutral-800 list-disc ps-4">
@@ -196,12 +190,6 @@ export function ExperienceSection({ content, lang }: ExperienceSectionProps) {
                   <li key={bIdx}>{bullet}</li>
                 ))}
               </ul>
-
-              {role.statusNote && (
-                <p className="mt-2.5 text-[12px] italic text-[#6B6256] dark:text-[#8E8578]">
-                  {role.statusNote}
-                </p>
-              )}
 
               <div className="no-print mt-4 pt-3 border-t border-[#E2D5C7] dark:border-[#231F1B] w-full flex items-center justify-between text-[12.5px] font-medium text-[#7A5C3A] dark:text-[#C9A574] group-hover:text-[#654B2E] dark:group-hover:text-[#DFC197]">
                 <span>{content.experience.viewScopeLabel}</span>
@@ -281,6 +269,11 @@ export function ExperienceSection({ content, lang }: ExperienceSectionProps) {
 
                 <p className="mt-1 text-[13.5px] text-[#6B6256] dark:text-[#A89F91]">
                   {selectedRole.organization}
+                </p>
+
+                {/* Role Summary (moved from card into popup) */}
+                <p className="mt-3.5 text-[14px] leading-[1.65] text-[#4E473E] dark:text-[#C9C1B6]">
+                  {selectedRole.summary}
                 </p>
 
                 {/* Key Technical Spec Highlight */}
