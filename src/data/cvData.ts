@@ -42,6 +42,13 @@ export interface CandidateDetailItem {
   accent?: boolean;
 }
 
+export interface SkillGroup {
+  id: string;
+  title: string;
+  items: string[];
+  ltrItems?: boolean;
+}
+
 export interface CvContent {
   meta: {
     pageTitle: string;
@@ -83,6 +90,7 @@ export interface CvContent {
   };
   sidebar: {
     skillsTitle: string;
+    skillGroups: SkillGroup[];
     technicalSkillsTitle: string;
     technicalSkills: string[];
     softwareTitle: string;
@@ -359,6 +367,46 @@ export const CV_DATA: Record<Language, CvContent> = {
     },
     sidebar: {
       skillsTitle: 'Core Skills & Tools',
+      skillGroups: [
+        {
+          id: 'site-execution',
+          title: 'Site Execution',
+          items: [
+            'Site Supervision',
+            'Raft Foundations',
+            'Surveying & Earthwork',
+            'Finishing & Waterproofing',
+          ],
+        },
+        {
+          id: 'quality-control',
+          title: 'Quality Control',
+          items: [
+            'Concrete Slump Test',
+            'Concrete Temperature',
+            'Compressive Test Cubes',
+          ],
+        },
+        {
+          id: 'quantities-drawings',
+          title: 'Quantities & Drawings',
+          items: [
+            'BOQ & Quantity Takeoff',
+            'AutoCAD Shop Drawings',
+            'AI-Assisted BOQ & Reporting',
+          ],
+        },
+        {
+          id: 'software-automation',
+          title: 'Software & Automation',
+          items: [
+            'AutoCAD',
+            'MS Project',
+            'Microsoft Excel',
+            'AI Workflow Automation',
+          ],
+        },
+      ],
       technicalSkillsTitle: 'Site & Structural Capabilities',
       technicalSkills: [
         'Site Supervision',
@@ -370,8 +418,8 @@ export const CV_DATA: Record<Language, CvContent> = {
         'Surveying & Earthwork',
         'AI-Assisted BOQ & Site Reporting',
       ],
-      softwareTitle: 'Engineering Software',
-      softwareTools: ['AutoCAD', 'MS Project', 'Microsoft Excel'],
+      softwareTitle: 'Software & Automation',
+      softwareTools: ['AutoCAD', 'MS Project', 'Microsoft Excel', 'AI Workflow Automation'],
       educationTitle: 'Education',
       degree: 'Bachelor in Civil Engineering',
       university: 'University of Baghdad — Baghdad, Iraq',
@@ -617,6 +665,46 @@ export const CV_DATA: Record<Language, CvContent> = {
     },
     sidebar: {
       skillsTitle: 'المهارات والبرامج',
+      skillGroups: [
+        {
+          id: 'site-execution',
+          title: 'التنفيذ الموقعي',
+          items: [
+            'الإشراف الموقعي',
+            'الأسس الحصيرية',
+            'المساحة والحفريات الترابية',
+            'الإنهاءات والعزل المائي',
+          ],
+        },
+        {
+          id: 'quality-control',
+          title: 'ضبط الجودة',
+          items: [
+            'فحص هطول الخرسانة (Slump)',
+            'فحص حرارة الخرسانة',
+            'مكعبات فحص الانضغاط',
+          ],
+        },
+        {
+          id: 'quantities-drawings',
+          title: 'الكميات والمخططات',
+          items: [
+            'جداول الكميات والتخمين (BOQ)',
+            'المخططات التنفيذية (AutoCAD)',
+            'التقارير وجداول الكميات بالذكاء الاصطناعي',
+          ],
+        },
+        {
+          id: 'software-automation',
+          title: 'البرامج والأتمتة',
+          items: [
+            'AutoCAD',
+            'MS Project',
+            'Microsoft Excel',
+            'أتمتة سير العمل بالذكاء الاصطناعي',
+          ],
+        },
+      ],
       technicalSkillsTitle: 'الكفاءات الميدانية والإنشائية',
       technicalSkills: [
         'الإشراف الموقعي',
@@ -628,8 +716,8 @@ export const CV_DATA: Record<Language, CvContent> = {
         'المساحة والحفريات الترابية',
         'توظيف الذكاء الاصطناعي في التقارير وجداول الكميات',
       ],
-      softwareTitle: 'البرامج الهندسية',
-      softwareTools: ['AutoCAD', 'MS Project', 'Microsoft Excel'],
+      softwareTitle: 'البرامج والأتمتة',
+      softwareTools: ['AutoCAD', 'MS Project', 'Microsoft Excel', 'أتمتة سير العمل بالذكاء الاصطناعي'],
       educationTitle: 'التعليم',
       degree: 'بكالوريوس في الهندسة المدنية',
       university: 'جامعة بغداد — بغداد، العراق',

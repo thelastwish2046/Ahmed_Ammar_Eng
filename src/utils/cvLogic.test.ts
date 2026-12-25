@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { CV_DATA, CV_PDF_PATHS, PORTRAIT_IMAGE_PATH } from '../data/cvData';
 import {
   clampRoleIndex,
+  computeSpreadRadius,
   formatMetricValue,
   formatRoleCounter,
   getDirection,
   getNextRoleIndex,
   normalizeLanguage,
+  normalizeTheme,
   validateCvParity,
 } from './cvLogic';
 
@@ -17,6 +19,15 @@ test('normalizeLanguage defaults to English and accepts Arabic', () => {
   assert.equal(normalizeLanguage(null), 'en');
   assert.equal(normalizeLanguage(undefined), 'en');
   assert.equal(normalizeLanguage('fr'), 'en');
+});
+
+test('normalizeTheme defaults to light and accepts dark, and computeSpreadRadius covers full viewport', () => {
+  assert.equal(normalizeTheme('dark'), 'dark');
+  assert.equal(normalizeTheme('light'), 'light');
+  assert.equal(normalizeTheme(null), 'light');
+  assert.equal(normalizeTheme('amoled'), 'light');
+  assert.equal(computeSpreadRadius(0, 0, 300, 400), 500);
+  assert.ok(computeSpreadRadius(40, 32, 1280, 900) >= Math.hypot(1240, 868));
 });
 
 test('getDirection maps language to ltr or rtl', () => {
@@ -56,6 +67,13 @@ test('EN and AR CV datasets maintain strict structural parity across all 5 exper
   assert.equal(CV_DATA.en.hero.linkedinUrl, 'https://www.linkedin.com/in/ahmed-ammar-000686388/');
   assert.equal(CV_DATA.en.hero.whatsappHref, 'https://wa.me/9647705892772');
   assert.ok(!CV_DATA.en.sidebar.softwareTools.includes('Microsoft Word'));
+  assert.equal(CV_DATA.en.sidebar.skillGroups.length, 4);
+  assert.equal(CV_DATA.ar.sidebar.skillGroups.length, 4);
+  assert.ok(
+    CV_DATA.en.sidebar.skillGroups
+      .find((g) => g.id === 'software-automation')
+      ?.items.includes('AI Workflow Automation')
+  );
 
   const haneemEn = CV_DATA.en.experience.roles.find((r) => r.id === 'r1');
   assert.ok(haneemEn?.coverImage);

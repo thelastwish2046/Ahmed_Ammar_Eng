@@ -1,9 +1,27 @@
 import type { CvContent, Language } from '../data/cvData';
 
+export type ThemeMode = 'light' | 'dark';
+
 export const STORAGE_LANG_KEY = 'cv_lang';
+export const STORAGE_THEME_KEY = 'cv_theme';
 
 export function normalizeLanguage(raw: string | null | undefined): Language {
   return raw === 'ar' ? 'ar' : 'en';
+}
+
+export function normalizeTheme(raw: string | null | undefined): ThemeMode {
+  return raw === 'dark' ? 'dark' : 'light';
+}
+
+export function computeSpreadRadius(
+  originX: number,
+  originY: number,
+  viewportWidth: number,
+  viewportHeight: number
+): number {
+  const maxX = Math.max(originX, viewportWidth - originX);
+  const maxY = Math.max(originY, viewportHeight - originY);
+  return Math.ceil(Math.hypot(maxX, maxY));
 }
 
 export function getDirection(lang: Language): 'ltr' | 'rtl' {
@@ -84,6 +102,17 @@ export function validateCvParity(en: CvContent, ar: CvContent): {
   }
   if (en.sidebar.softwareTools.length !== ar.sidebar.softwareTools.length) {
     issues.push('Software tools count mismatch between EN and AR');
+  }
+  if (en.sidebar.skillGroups.length !== ar.sidebar.skillGroups.length) {
+    issues.push('Skill groups count mismatch between EN and AR');
+  } else {
+    for (let i = 0; i < en.sidebar.skillGroups.length; i++) {
+      const enGroup = en.sidebar.skillGroups[i];
+      const arGroup = ar.sidebar.skillGroups[i];
+      if (enGroup.id !== arGroup.id || enGroup.items.length !== arGroup.items.length) {
+        issues.push(`Skill group parity mismatch at index ${i} (${enGroup.id})`);
+      }
+    }
   }
   if (en.sidebar.languages.length !== ar.sidebar.languages.length) {
     issues.push('Languages count mismatch between EN and AR');

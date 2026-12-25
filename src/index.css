@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    /* Crisp white canvas with pro architectural texture, warm linen #F4EFE8 cards, #E2D5C7 borders, espresso #1E1C18, bronze #7A5C3A */
+    /* Light Mode: Crisp white canvas with pro architectural texture, warm linen #F4EFE8 cards, #E2D5C7 borders, espresso #1E1C18, bronze #7A5C3A */
     --ref-bg: #FFFFFF;
     --ref-surface: #F4EFE8;
     --ref-chip: #F0ECE4;
@@ -15,6 +16,23 @@
     --ref-primary-hover: #654B2E;
     --ref-accent: #7A5C3A;
     --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: light;
+  }
+
+  html.dark {
+    /* OLED Dark Mode: Pure #000000 canvas, deep obsidian #0B0A09 cards, #231F1B borders, warm ivory #F5F1EA ink, champagne bronze #C9A574 */
+    --ref-bg: #000000;
+    --ref-surface: #0B0A09;
+    --ref-chip: #141210;
+    --ref-border: #231F1B;
+    --ref-border-strong: #312B24;
+    --ref-ink: #F5F1EA;
+    --ref-ink-secondary: #A89F91;
+    --ref-ink-muted: #A89F91;
+    --ref-primary: #C9A574;
+    --ref-primary-hover: #D8B88C;
+    --ref-accent: #C9A574;
+    color-scheme: dark;
   }
 
   html {
@@ -100,13 +118,67 @@ html[dir='rtl'] .font-serif-display {
   background-repeat: no-repeat, repeat, repeat, repeat, repeat;
 }
 
-/* Hero blends seamlessly over the continuous white textured canvas */
+/* OLED True Black (#000000) Architectural Drafting Texture */
+html.dark .bg-pro-texture {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at 14% 0%, rgba(201, 165, 116, 0.065) 0%, rgba(0, 0, 0, 0) 44%),
+    radial-gradient(rgba(201, 165, 116, 0.11) 0.9px, transparent 0.9px),
+    linear-gradient(to right, rgba(201, 165, 116, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 165, 116, 0.04) 1px, transparent 1px);
+  background-size:
+    100% 580px,
+    28px 28px,
+    112px 112px,
+    112px 112px;
+  background-position:
+    top left,
+    14px 14px,
+    0 0,
+    0 0;
+  background-repeat: no-repeat, repeat, repeat, repeat;
+}
+
+/* Hero blends seamlessly over the continuous white or OLED black textured canvas */
 .hero-cream-bg {
   background-color: transparent;
 }
 
 html[dir='rtl'] .hero-cream-bg {
   background-color: transparent;
+}
+
+/* Disable CSS transitions during theme switch to prevent mid-snapshot flicker */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Native View Transition bottom-up circular spread (Light <-> OLED Dark) */
+@keyframes themeSpreadFromBottom {
+  from {
+    clip-path: circle(0% at 50% 100%);
+  }
+  to {
+    clip-path: circle(150% at 50% 100%);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: themeSpreadFromBottom 600ms ease-in-out both;
 }
 
 /* GPU-composited scroll reveals */
@@ -148,6 +220,10 @@ html[dir='rtl'] .hero-cream-bg {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
   .reveal-item {
     opacity: 1 !important;

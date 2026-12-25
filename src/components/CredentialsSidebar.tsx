@@ -38,9 +38,12 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
         {/* Left Column: Core Skills & Engineering Software + Education */}
         <div className="lg:col-span-7 space-y-7">
           <div className="print-avoid-break">
-            <div className="w-11 h-[1.5px] bg-[#7A5C3A] mb-3" aria-hidden="true" />
+            <div
+              className="w-11 h-[1.5px] bg-[#7A5C3A] dark:bg-[#C9A574] mb-3"
+              aria-hidden="true"
+            />
             <h2
-              className={`font-serif-display font-medium text-[#1E1C18] ${
+              className={`font-serif-display font-medium text-[#1E1C18] dark:text-[#F5F1EA] ${
                 lang === 'en'
                   ? 'text-[28px] sm:text-[34px] leading-[1.15] tracking-[-0.01em]'
                   : 'text-[26px] sm:text-[32px] leading-[1.25] tracking-normal'
@@ -49,48 +52,43 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
               {content.sidebar.skillsTitle}
             </h2>
 
-            {/* Site & Structural Capabilities (Soft warm beige #F0ECE4 pills with dark #1E1C18 text) */}
-            <p
-              className={`mt-5 text-[11px] font-semibold text-[#7A5C3A] ${
-                lang === 'en' ? 'uppercase tracking-[0.14em]' : 'tracking-normal'
-              }`}
-            >
-              {content.sidebar.technicalSkillsTitle}
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2.5">
-              {content.sidebar.technicalSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="inline-flex items-center rounded-full bg-[#F0ECE4] border border-[#E7DCD3] px-3.5 py-1.5 text-[13px] sm:text-[13.5px] font-medium text-[#1E1C18] transition-colors hover:bg-[#E7E0D4]"
+            {/* Grouped Skill Cards (2x2 architectural grid) */}
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+              {content.sidebar.skillGroups.map((group) => (
+                <div
+                  key={group.id}
+                  className="print-avoid-break rounded-[10px] bg-[#F4EFE8] dark:bg-[#0B0A09] border border-[#E2D5C7] dark:border-[#231F1B] border-t-[3px] border-t-[#7A5C3A] dark:border-t-[#C9A574] shadow-[0_4px_16px_rgba(60,45,30,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.65)] px-5 pt-4 pb-2 flex flex-col"
                 >
-                  {skill}
-                </span>
-              ))}
-            </div>
-
-            {/* Engineering Software */}
-            <p
-              className={`mt-6 text-[11px] font-semibold text-[#7A5C3A] ${
-                lang === 'en' ? 'uppercase tracking-[0.14em]' : 'tracking-normal'
-              }`}
-            >
-              {content.sidebar.softwareTitle}
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2.5">
-              {content.sidebar.softwareTools.map((tool) => (
-                <span
-                  key={tool}
-                  className="inline-flex items-center rounded-full bg-[#F0ECE4] border border-[#E7DCD3] px-3.5 py-1.5 text-[13px] sm:text-[13.5px] font-semibold text-[#1E1C18] ltr-isolate"
-                >
-                  {tool}
-                </span>
+                  <h3 className="text-[14.5px] font-semibold text-[#7A5C3A] dark:text-[#C9A574] pb-3 border-b border-[#E2D5C7] dark:border-[#231F1B]">
+                    {group.title}
+                  </h3>
+                  <ul className="divide-y divide-[#E2D5C7] dark:divide-[#231F1B]">
+                    {group.items.map((item) => {
+                      const isLatinTool = /^[A-Za-z0-9\s.&()-]+$/.test(item);
+                      return (
+                        <li
+                          key={item}
+                          className="py-2.5 text-[13.5px] font-medium text-[#1E1C18] dark:text-[#F5F1EA] leading-snug"
+                        >
+                          <span
+                            className={
+                              isLatinTool && lang === 'ar' ? 'ltr-isolate inline-block' : undefined
+                            }
+                          >
+                            {item}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Education Card (#F4EFE8 with #E2D5C7 border and subtle warm shadow) */}
-          <div className="print-avoid-break rounded-[10px] bg-[#F4EFE8] border border-[#E2D5C7] shadow-[0_4px_16px_rgba(60,45,30,0.06)] p-5">
-            <div className="flex items-center gap-2 text-[#7A5C3A] mb-2">
+          {/* Education Card */}
+          <div className="print-avoid-break rounded-[10px] bg-[#F4EFE8] dark:bg-[#0B0A09] border border-[#E2D5C7] dark:border-[#231F1B] shadow-[0_4px_16px_rgba(60,45,30,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.65)] p-5">
+            <div className="flex items-center gap-2 text-[#7A5C3A] dark:text-[#C9A574] mb-2">
               <GraduationCap className="w-4 h-4 shrink-0" />
               <p
                 className={`text-[11px] font-semibold ${
@@ -102,27 +100,27 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <h3 className="text-[16px] font-semibold text-[#1E1C18]">
+                <h3 className="text-[16px] font-semibold text-[#1E1C18] dark:text-[#F5F1EA]">
                   {content.sidebar.degree}
                 </h3>
-                <p className="mt-0.5 text-[13.5px] text-[#6B6256]">
+                <p className="mt-0.5 text-[13.5px] text-[#6B6256] dark:text-[#A89F91]">
                   {content.sidebar.university}
                 </p>
               </div>
-              <span className="font-mono-tech ltr-isolate text-[12.5px] text-[#6B6256]">
+              <span className="font-mono-tech ltr-isolate text-[12.5px] text-[#6B6256] dark:text-[#A89F91]">
                 {content.sidebar.gradYears}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Direct Contact (Phone, WhatsApp, LinkedIn, Email) + Availability & Languages */}
+        {/* Right Column: Direct Contact + Availability & Languages */}
         <div className="lg:col-span-5">
-          <div className="print-avoid-break rounded-[10px] bg-[#F4EFE8] border border-[#E2D5C7] shadow-[0_4px_16px_rgba(60,45,30,0.06)] p-5 sm:p-6 space-y-5">
+          <div className="print-avoid-break rounded-[10px] bg-[#F4EFE8] dark:bg-[#0B0A09] border border-[#E2D5C7] dark:border-[#231F1B] shadow-[0_4px_16px_rgba(60,45,30,0.06)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.65)] p-5 sm:p-6 space-y-5">
             {/* Direct Contact Quick Links */}
-            <div className="no-print pb-4 border-b border-[#E2D5C7]">
+            <div className="no-print pb-4 border-b border-[#E2D5C7] dark:border-[#231F1B]">
               <p
-                className={`text-[11px] font-semibold text-[#7A5C3A] mb-3 ${
+                className={`text-[11px] font-semibold text-[#7A5C3A] dark:text-[#C9A574] mb-3 ${
                   lang === 'en' ? 'uppercase tracking-[0.14em]' : 'tracking-normal'
                 }`}
               >
@@ -131,38 +129,40 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
               <div className="space-y-2.5">
                 <a
                   href={content.hero.phoneHref}
-                  className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1E1C18] hover:text-[#7A5C3A] transition-colors"
+                  className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1E1C18] dark:text-[#F5F1EA] hover:text-[#7A5C3A] dark:hover:text-[#C9A574] transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#7A5C3A] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#7A5C3A] dark:text-[#C9A574] shrink-0" />
                   <span className="font-mono-tech ltr-isolate">{content.hero.phoneDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${content.hero.email}`}
-                  className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1E1C18] hover:text-[#7A5C3A] transition-colors break-all"
+                  className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#1E1C18] dark:text-[#F5F1EA] hover:text-[#7A5C3A] dark:hover:text-[#C9A574] transition-colors break-all"
                 >
-                  <Mail className="w-4 h-4 text-[#7A5C3A] shrink-0" />
-                  <span className="font-mono-tech ltr-isolate text-[13px]">{content.hero.email}</span>
+                  <Mail className="w-4 h-4 text-[#7A5C3A] dark:text-[#C9A574] shrink-0" />
+                  <span className="font-mono-tech ltr-isolate text-[13px]">
+                    {content.hero.email}
+                  </span>
                 </a>
 
                 <div className="pt-1 flex flex-wrap gap-2">
-                  {/* Primary CTA: Solid Bronze #7A5C3A with Cream Text */}
+                  {/* Primary CTA */}
                   <a
                     href={content.hero.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-[7px] bg-[#7A5C3A] hover:bg-[#654B2E] text-[#FDFCF9] px-3.5 py-1.5 text-[12.5px] font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-[7px] bg-[#7A5C3A] hover:bg-[#654B2E] dark:bg-[#B8925F] dark:hover:bg-[#C9A574] text-[#FDFCF9] dark:text-[#0B0A09] px-3.5 py-1.5 text-[12.5px] font-medium dark:font-semibold transition-colors"
                   >
                     <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{content.hero.whatsappLabel}</span>
                   </a>
-                  {/* Secondary CTA: Outlined with Bronze Border */}
+                  {/* Secondary Outlined CTA */}
                   <a
                     href={content.hero.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-[7px] bg-transparent hover:bg-[#EAE2D6] text-[#7A5C3A] border border-[#7A5C3A] px-3.5 py-1.5 text-[12.5px] font-medium transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-[7px] bg-transparent hover:bg-[#EAE2D6] dark:hover:bg-[#141210] text-[#7A5C3A] dark:text-[#DFC197] border border-[#7A5C3A] dark:border-[#C9A574]/70 px-3.5 py-1.5 text-[12.5px] font-medium transition-colors"
                   >
-                    <Linkedin className="w-3.5 h-3.5 text-[#7A5C3A] shrink-0" />
+                    <Linkedin className="w-3.5 h-3.5 text-[#7A5C3A] dark:text-[#C9A574] shrink-0" />
                     <span>{content.hero.linkedinLabel}</span>
                   </a>
                 </div>
@@ -171,7 +171,7 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
 
             <div>
               <p
-                className={`text-[11px] font-semibold text-[#7A5C3A] mb-3.5 ${
+                className={`text-[11px] font-semibold text-[#7A5C3A] dark:text-[#C9A574] mb-3.5 ${
                   lang === 'en' ? 'uppercase tracking-[0.14em]' : 'tracking-normal'
                 }`}
               >
@@ -182,14 +182,16 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
                   const Icon = getPersonalIcon(idx);
                   return (
                     <div key={item.label} className="flex items-start gap-2.5">
-                      <Icon className="w-4 h-4 mt-0.5 text-[#7A5C3A] shrink-0" />
+                      <Icon className="w-4 h-4 mt-0.5 text-[#7A5C3A] dark:text-[#C9A574] shrink-0" />
                       <div className="min-w-0">
-                        <dt className="text-[11.5px] text-[#6B6256] leading-tight">
+                        <dt className="text-[11.5px] text-[#6B6256] dark:text-[#A89F91] leading-tight">
                           {item.label}
                         </dt>
                         <dd
                           className={`mt-0.5 text-[13.5px] font-medium leading-snug ${
-                            item.accent ? 'text-[#7A5C3A]' : 'text-[#1E1C18]'
+                            item.accent
+                              ? 'text-[#7A5C3A] dark:text-[#C9A574]'
+                              : 'text-[#1E1C18] dark:text-[#F5F1EA]'
                           }`}
                         >
                           {item.value}
@@ -201,8 +203,8 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
               </dl>
             </div>
 
-            <div className="pt-4 border-t border-[#E2D5C7]">
-              <div className="flex items-center gap-2 text-[#7A5C3A] mb-2.5">
+            <div className="pt-4 border-t border-[#E2D5C7] dark:border-[#231F1B]">
+              <div className="flex items-center gap-2 text-[#7A5C3A] dark:text-[#C9A574] mb-2.5">
                 <Languages className="w-4 h-4 shrink-0" />
                 <p
                   className={`text-[11px] font-semibold ${
@@ -216,12 +218,14 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
                 {content.sidebar.languages.map((item) => (
                   <div
                     key={item.name}
-                    className="rounded-[7px] bg-[#EAE2D6] border border-[#DDD0C0] px-3 py-2"
+                    className="rounded-[7px] bg-[#EAE2D6] dark:bg-[#141210] border border-[#DDD0C0] dark:border-[#2A241E] px-3 py-2"
                   >
-                    <div className="text-[13.5px] font-semibold text-[#1E1C18]">
+                    <div className="text-[13.5px] font-semibold text-[#1E1C18] dark:text-[#F5F1EA]">
                       {item.name}
                     </div>
-                    <div className="text-[12px] text-[#6B6256]">{item.level}</div>
+                    <div className="text-[12px] text-[#6B6256] dark:text-[#A89F91]">
+                      {item.level}
+                    </div>
                   </div>
                 ))}
               </div>

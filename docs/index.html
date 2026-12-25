@@ -39,10 +39,21 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Cad2_RHC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cy_LPbwl.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('cv_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#000000');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-C0ze7ikF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dk9-g1L3.css">
   </head>
-  <body class="bg-white text-[#1E1C18] antialiased selection:bg-[#7A5C3A]/20 selection:text-[#1E1C18]">
+  <body class="bg-white dark:bg-black text-[#1E1C18] dark:text-[#F5F1EA] antialiased selection:bg-[#7A5C3A]/20 dark:selection:bg-[#C9A574]/25 selection:text-[#1E1C18] dark:selection:text-[#F5F1EA]">
     <div id="root"></div>
   </body>
 </html>
