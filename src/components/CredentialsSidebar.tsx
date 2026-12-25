@@ -73,7 +73,7 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
                       onClick={() => toggleGroup(group.id)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="sm:hidden w-full py-3.5 flex items-center justify-between gap-3 text-start cursor-pointer"
+                      className="sm:hidden w-full py-3.5 flex items-center justify-between gap-3 text-start cursor-pointer touch-manipulation select-none"
                     >
                       <span className="text-[14.5px] font-semibold text-[#7A5C3A] dark:text-[#C9A574]">
                         {group.title}
@@ -83,7 +83,7 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
                           {group.items.length}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#7A5C3A] dark:text-[#C9A574] transition-transform duration-200 ${
+                          className={`w-4 h-4 text-[#7A5C3A] dark:text-[#C9A574] transition-transform duration-150 ease-out ${
                             isOpen ? 'rotate-180' : ''
                           }`}
                         />
@@ -98,11 +98,15 @@ export function CredentialsSidebar({ content, lang }: CredentialsSidebarProps) {
                     {/* Collapsible List on Mobile, Always Open on sm+ & Print */}
                     <div
                       id={panelId}
-                      className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out sm:grid-rows-[1fr] sm:opacity-100 print:grid-rows-[1fr] print:opacity-100 ${
-                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      className={`grid transition-[grid-template-rows] duration-150 ease-out sm:grid-rows-[1fr] print:grid-rows-[1fr] ${
+                        isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                       }`}
                     >
-                      <div className="overflow-hidden">
+                      <div
+                        className={`overflow-hidden transition-opacity duration-100 ease-out sm:opacity-100 print:opacity-100 ${
+                          isOpen ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
                         <ul className="divide-y divide-[#E2D5C7] dark:divide-[#231F1B] border-t border-[#E2D5C7] dark:border-[#231F1B] sm:border-t-0 pb-1.5 sm:pb-0">
                           {group.items.map((item) => {
                             const isLatinTool = /^[A-Za-z0-9\s.&()-]+$/.test(item);
